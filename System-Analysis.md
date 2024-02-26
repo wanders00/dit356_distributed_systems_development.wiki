@@ -55,17 +55,17 @@ The architecture in question is a Service-Oriented Architecture (SOA), where the
 
 As mentioned previously in the cons section, our architecture is extremely dependent on the broker and the network connection as it made all the difference when it came to the system load tolerance.
 
-The first obstacle that we ran into was how our backend server handled the requests. The backend server was more or less only prepared for a few users at a time as the code was poorly optimized, and as such the backend would be waiting on a request to finish before moving on to the next one. This was addressed in this [commit](https://git.chalmers.se/courses/dit355/2023/student-teams/dit356-2023-12/toothtrek/-/commit/8a66d276e6709d941ffd7563da60fd3749123718 "#54 fix backend bottleneck to accomadte many requests by utilizing a map")
+The first obstacle that we ran into was how our backend server handled the requests. The backend server was more or less only prepared for a few users at a time as the code was poorly optimized, and as such the backend would be waiting on a request to finish before moving on to the next one. This was addressed in this [commit](https://github.com/wanders00/dit356_distributed_systems_development/commit/8a66d276e6709d941ffd7563da60fd3749123718 "#54 fix backend bottleneck to accomadte many requests by utilizing a map")
 
 Moreover, the v5 PAHO library had a limit on how many times it could publish per second. Therefore it was necessary to address that by downgrading to v3 to set a custom limit. This issue was addressed in the following commits:
 
-[commit 1.](https://git.chalmers.se/courses/dit355/2023/student-teams/dit356-2023-12/toothtrek/-/commit/134bd27f1f6e5bf5166cdbf1e38d18aa188d37fe "#54 changed bookings to use paho client v3")
+[commit 1.](https://github.com/wanders00/dit356_distributed_systems_development/commit/134bd27f1f6e5bf5166cdbf1e38d18aa188d37fe "#54 changed bookings to use paho client v3")
 
-[commit 2.](https://git.chalmers.se/courses/dit355/2023/student-teams/dit356-2023-12/toothtrek/-/commit/b1dfec86172c545a84be6121d05920c152d01a0c "#54 Changed Dental Record service to use Paho Client v3")
+[commit 2.](https://github.com/wanders00/dit356_distributed_systems_development/commit/b1dfec86172c545a84be6121d05920c152d01a0c "#54 Changed Dental Record service to use Paho Client v3")
 
-[commit 3.](https://git.chalmers.se/courses/dit355/2023/student-teams/dit356-2023-12/toothtrek/-/commit/ae3f89df828ca57aad0a7a4f7b334c0cabadce91 "#54 Changed Logs service to use Paho Client v3")
+[commit 3.](https://github.com/wanders00/dit356_distributed_systems_development/commit/ae3f89df828ca57aad0a7a4f7b334c0cabadce91 "#54 Changed Logs service to use Paho Client v3")
 
-[commit 4.](https://git.chalmers.se/courses/dit355/2023/student-teams/dit356-2023-12/toothtrek/-/commit/64e391d97aed67bfbd25d51371dc2906b7575ecb "#54 Changed Notifications service to use Paho Client v3")
+[commit 4.](https://github.com/wanders00/dit356_distributed_systems_development/commit/64e391d97aed67bfbd25d51371dc2906b7575ecb "#54 Changed Notifications service to use Paho Client v3")
 
 We tested our system with an online broker that's located in the USA and with a local broker. Most of the requests timed out due to internet connection as it took too long to process a request and our code returns a 500 status code if a request is not answered within 15 seconds. However, with a local broker, we could run upwards of 100s of thousands of requests with locust with no issue. Therefore, the number of requests we could run was only limited by how much RAM a given PC has. But with the online broker, we could only handle a few thousand requests before the failure rate would substantially rise.
 
