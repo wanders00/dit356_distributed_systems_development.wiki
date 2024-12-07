@@ -98,4 +98,4 @@ Throughout our SCRUM process, our quality assurance procedures, including the ro
 
 # **Deviations**
 
-We decided to allow all members to take a break from the 23rd of December until the 1st of December, since most members would end up being pre-occupied with the holidays anyways, and we did not want to force anyone to work. Even though some amount of work were conducted, it was not emphasized that it needed to be. 
+We decided to allow all members to take a break from the 23rd of December until the 1st of January, since most members would end up being pre-occupied with the holidays anyways, and we did not want to force anyone to work. Even though some amount of work were conducted, it was not emphasized that it needed to be. 
